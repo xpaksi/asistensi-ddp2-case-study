@@ -31,9 +31,7 @@ public class EmployeeRepository implements IEmployeeRepository {
 
     @Override
     public Employee findByName(String name) {
-        for (Employee employee : employees) {
-            if (employee.getName().equals(name)) return employee;
-        }
+        // TODO: Find the employee by name.
         return null;
     }
 

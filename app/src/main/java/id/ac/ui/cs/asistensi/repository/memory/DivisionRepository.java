@@ -31,9 +31,7 @@ public class DivisionRepository implements IDivisionRepository {
 
     @Override
     public Division findByName(String name) {
-        for (Division division : divisions) {
-            if (division.getName().equals(name)) return division;
-        }
+        // TODO: Find the division by name.
         return null;
     }
 
