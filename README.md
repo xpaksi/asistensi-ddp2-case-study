@@ -4,6 +4,17 @@ Dalam tugas ini, kamu akan memperbaiki aplikasi Java berbasis terminal untuk men
 
 **Tugasmu adalah menemukan kesalahan perilaku, memperbaikinya, dan menulis pengujian yang membuktikan bahwa perbaikanmu benar.** Kode awal bisa dikompilasi, tetapi beberapa bagian sengaja dibuat keliru. Hasil `BUILD SUCCESSFUL` belum berarti semua fitur bekerja sesuai ketentuan.
 
+## Data awal
+
+Saat dijalankan dengan Gradle, aplikasi membaca dua berkas UTF-8 tanpa baris judul:
+
+- `app/divisions.txt`: `id,nama_divisi`
+- `app/employees.txt`: `id,nama_divisi,jabatan,nama_karyawan` (`STAFF`, `MANAGER`, atau `HEAD`)
+
+Gunakan ID positif yang unik di setiap berkas. Nama divisi harus sama persis di kedua berkas. Pilih **7. Update Database** sebelum keluar untuk menyimpan perubahan divisi dan karyawan ke kedua berkas. Kehadiran dan lembur hanya disimpan di memori.
+
+Untuk menguji divisi yang tidak ditemukan, ganti `divisions.txt` di `App.java` dengan `divisions-it.txt`. Aplikasi akan menampilkan peringatan untuk setiap karyawan di divisi `KOMUNIKASI` (baris 4–6 `employees.txt`), melewati baris tersebut, lalu menampilkan menu.
+
 ## Cara memulai
 
 Gunakan JDK 17 atau lebih baru. Jalankan perintah berikut dari direktori utama proyek. Di Windows, ganti `./gradlew` dengan `.\gradlew.bat`.

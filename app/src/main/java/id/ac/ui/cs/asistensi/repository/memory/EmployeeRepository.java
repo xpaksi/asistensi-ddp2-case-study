@@ -16,9 +16,25 @@ public class EmployeeRepository implements IEmployeeRepository {
 
     @Override
     public Employee add(Employee employee) {
-        employee.assignId(idCounter);
+        return addWithId(employee, idCounter);
+    }
+
+    protected Employee addWithId(Employee employee, int id) {
+        if (findById(id) != null) {
+            throw new IllegalArgumentException("Duplicate employee ID: " + id);
+        }
+        employee.assignId(id);
+        idCounter = Math.max(idCounter, id + 1);
         employees.add(employee);
         return employee;
+    }
+
+    @Override
+    public Employee findByName(String name) {
+        for (Employee employee : employees) {
+            if (employee.getName().equals(name)) return employee;
+        }
+        return null;
     }
 
     @Override

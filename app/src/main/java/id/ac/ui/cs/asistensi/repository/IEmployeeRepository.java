@@ -7,6 +7,8 @@ import java.util.List;
 public interface IEmployeeRepository {
     Employee add(Employee employee);
     Employee findById(int id);
+    Employee findByName(String name);
     List<Employee> findAll();
     void remove(int id);
+
 }

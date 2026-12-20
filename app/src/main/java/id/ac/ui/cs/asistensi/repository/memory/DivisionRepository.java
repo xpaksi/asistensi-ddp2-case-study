@@ -16,13 +16,32 @@ public class DivisionRepository implements IDivisionRepository {
 
     @Override
     public Division add(Division division) {
-        division.assignId(idCounter);
+        return addWithId(division, idCounter);
+    }
+
+    protected Division addWithId(Division division, int id) {
+        if (findById(id) != null) {
+            throw new IllegalArgumentException("Duplicate division ID: " + id);
+        }
+        division.assignId(id);
+        idCounter = Math.max(idCounter, id + 1);
         divisions.add(division);
         return division;
     }
 
-@Override
+    @Override
+    public Division findByName(String name) {
+        for (Division division : divisions) {
+            if (division.getName().equals(name)) return division;
+        }
+        return null;
+    }
+
+    @Override
     public Division findById(int id) {
+        for (Division division : divisions) {
+            if (division.getId() == id) return division;
+        }
         return null;
     }
 

@@ -5,9 +5,11 @@ import id.ac.ui.cs.asistensi.entity.AttendanceStatus;
 import id.ac.ui.cs.asistensi.entity.Division;
 import id.ac.ui.cs.asistensi.entity.Employee;
 
+import java.io.IOException;
 import java.util.List;
 
 public interface IHrisService {
+    void updateDatabase() throws IOException;
     Division addDivision(String name);
     Employee addEmployee(String name, int divisionId, int positionId);
     void removeEmployee(int employeeId);

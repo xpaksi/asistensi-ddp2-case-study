@@ -2,11 +2,14 @@ package id.ac.ui.cs.asistensi;
 
 import id.ac.ui.cs.asistensi.entity.AttendanceStatus;
 import id.ac.ui.cs.asistensi.entity.Employee;
-import id.ac.ui.cs.asistensi.repository.memory.DivisionRepository;
-import id.ac.ui.cs.asistensi.repository.memory.EmployeeRepository;
+import id.ac.ui.cs.asistensi.exception.FileNotFoundException;
+import id.ac.ui.cs.asistensi.repository.file.FileDivisionRepository;
+import id.ac.ui.cs.asistensi.repository.file.FileEmployeeRepository;
 import id.ac.ui.cs.asistensi.service.HrisService;
 import id.ac.ui.cs.asistensi.service.IHrisService;
 
+import java.io.IOException;
+import java.nio.file.Path;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
 
@@ -20,8 +23,13 @@ public class App {
     }
 
     public static void main(String[] args) {
-        var service = new HrisService(new EmployeeRepository(), new DivisionRepository());
-        new App(service, new Scanner(System.in)).run();
+        try {
+            var divisions = new FileDivisionRepository(Path.of("divisions-it.txt"));
+            var employees = new FileEmployeeRepository(Path.of("employees.txt"), divisions);
+            new App(new HrisService(employees, divisions), new Scanner(System.in)).run();
+        } catch (FileNotFoundException | IOException ex) {
+            System.err.println("Cannot load HRIS data: " + ex.getMessage());
+        }
     }
 
     void run() {
@@ -34,6 +42,7 @@ public class App {
                     4. Attendance Report
                     5. Overtime Report
                     6. Print Attendance
+                    7. Update Database
                     0. Exit""");
             try {
                 switch (number("Choice")) {
@@ -53,9 +62,16 @@ public class App {
                         printAttendance();
                         continue;
                     }
-                    default -> throw new IllegalArgumentException("Choose 0 through 6.");
+                    case 7 -> {
+                        service.updateDatabase();
+                        System.out.println("Divisions and employees saved.");
+                        continue;
+                    }
+                    default -> throw new IllegalArgumentException("Choose 0 through 7.");
                 }
                 System.out.println("Done.");
+            } catch (IOException ex) {
+                System.out.println("Could not save database: " + ex.getMessage());
             } catch (NoSuchElementException endOfInput) {
                 return;
             } catch (NumberFormatException ex) {

@@ -6,6 +6,6 @@ public class Manager extends Employee {
     }
  
     public Position getPosition(){
-        return Position.HEAD;
+        return Position.MANAGER;
     } 
 }

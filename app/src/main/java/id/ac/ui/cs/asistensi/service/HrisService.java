@@ -10,7 +10,9 @@ import id.ac.ui.cs.asistensi.entity.Manager;
 import id.ac.ui.cs.asistensi.entity.Staff;
 import id.ac.ui.cs.asistensi.repository.IDivisionRepository;
 import id.ac.ui.cs.asistensi.repository.IEmployeeRepository;
+import id.ac.ui.cs.asistensi.repository.IWritableRepository;
 
+import java.io.IOException;
 import java.util.List;
 
 public class HrisService implements IHrisService {
@@ -23,8 +25,22 @@ public class HrisService implements IHrisService {
     }
 
     @Override
+    public void updateDatabase() throws IOException {
+        if (!(divisions instanceof IWritableRepository divisionWriter)
+                || !(employees instanceof IWritableRepository employeeWriter)) {
+            throw new IllegalStateException("Both repositories must support saving.");
+        }
+        divisionWriter.updateDatabase();
+        employeeWriter.updateDatabase();
+    }
+
+    @Override
     public Division addDivision(String name) {
-        return divisions.add(new Division(requireName(name)));
+        String divisionName = requireName(name);
+        if (divisions.findByName(divisionName) != null) {
+            throw new IllegalArgumentException("Duplicate division: " + divisionName);
+        }
+        return divisions.add(new Division(divisionName));
     }
 
     @Override
@@ -65,6 +81,9 @@ public class HrisService implements IHrisService {
     private String requireName(String name) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Name cannot be blank.");
+        }
+        if (name.contains(",") || name.contains("\n") || name.contains("\r")) {
+            throw new IllegalArgumentException("Names cannot contain commas or line breaks.");
         }
         return name.strip();
     }
