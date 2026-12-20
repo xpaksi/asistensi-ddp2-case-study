@@ -1,8 +1,17 @@
 # Tugas HRIS: Sistem Informasi Sumber Daya Manusia
 
-Dalam tugas ini, kamu akan memperbaiki aplikasi Java berbasis terminal untuk mengelola divisi, karyawan, kehadiran, dan lembur. Aplikasi menyimpan data dalam koleksi Java di memori. Saat aplikasi ditutup, semua data hilang.
+Cabang ini berisi contoh implementasi soal dasar. Gunakan untuk membandingkan hasil pekerjaanmu dengan perilaku yang dijelaskan di bawah.
 
-**Tugasmu adalah menemukan kesalahan perilaku, memperbaikinya, dan menulis pengujian yang membuktikan bahwa perbaikanmu benar.** Kode awal bisa dikompilasi, tetapi beberapa bagian sengaja dibuat keliru. Hasil `BUILD SUCCESSFUL` belum berarti semua fitur bekerja sesuai ketentuan.
+Aplikasi menyimpan divisi, karyawan, kehadiran, dan lembur di memori. Semua data hilang saat aplikasi ditutup.
+
+## Panduan cabang
+
+| Soal | Kode awal | Solusi |
+| --- | --- | --- |
+| Dasar: penyimpanan di memori | [`template`](https://github.com/xpaksi/asistensi-ddp2-case-study/tree/template) | [`solution`](https://github.com/xpaksi/asistensi-ddp2-case-study/tree/solution) |
+| Tambahan: baca dan tulis berkas | [`template-with-file`](https://github.com/xpaksi/asistensi-ddp2-case-study/tree/template-with-file) | [`solution-with-file`](https://github.com/xpaksi/asistensi-ddp2-case-study/tree/solutin-with-file) |
+
+Nama cabang solusi berkas di Git saat ini adalah `solutin-with-file`.
 
 ## Cara memulai
 
