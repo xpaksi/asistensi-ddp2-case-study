@@ -1,8 +1,17 @@
 # Tugas HRIS: Sistem Informasi Sumber Daya Manusia
 
-Dalam tugas ini, kamu akan memperbaiki aplikasi Java berbasis terminal untuk mengelola divisi, karyawan, kehadiran, dan lembur. Aplikasi menyimpan data dalam koleksi Java di memori. Saat aplikasi ditutup, semua data hilang.
+Lengkapi kelas entitas, repositori, dan layanan yang masih kosong sesuai kontrak antarmuka. Kode awal belum dapat dikompilasi sampai kelas yang dibutuhkan tersedia.
 
-**Tugasmu adalah menemukan kesalahan perilaku, memperbaikinya, dan menulis pengujian yang membuktikan bahwa perbaikanmu benar.** Kode awal bisa dikompilasi, tetapi beberapa bagian sengaja dibuat keliru. Hasil `BUILD SUCCESSFUL` belum berarti semua fitur bekerja sesuai ketentuan.
+Aplikasi menyimpan divisi, karyawan, kehadiran, dan lembur di memori. Semua data hilang saat aplikasi ditutup.
+
+## Panduan cabang
+
+| Soal | Kode awal | Solusi |
+| --- | --- | --- |
+| Dasar: penyimpanan di memori | [`template`](https://github.com/xpaksi/asistensi-ddp2-case-study/tree/template) | [`solution`](https://github.com/xpaksi/asistensi-ddp2-case-study/tree/solution) |
+| Tambahan: baca dan tulis berkas | [`template-with-file`](https://github.com/xpaksi/asistensi-ddp2-case-study/tree/template-with-file) | [`solution-with-file`](https://github.com/xpaksi/asistensi-ddp2-case-study/tree/solutin-with-file) |
+
+Nama cabang solusi berkas di Git saat ini adalah `solutin-with-file`.
 
 ## Cara memulai
 
@@ -15,7 +24,7 @@ Gunakan JDK 17 atau lebih baru. Jalankan perintah berikut dari direktori utama p
 | Jalankan seluruh pengujian aktif | `./gradlew test` |
 | Jalankan satu kelas uji | `./gradlew :app:test --tests '*DivisionRepositoryTest'` |
 
-1. Jalankan aplikasi. Tambahkan dua divisi, lalu coba daftarkan karyawan di divisi kedua. Bandingkan hasilnya dengan aturan di bawah.
+1. Implementasikan kelas yang masih kosong hingga `./gradlew classes` berhasil. Jalankan aplikasi. Tambahkan dua divisi, lalu coba daftarkan karyawan di divisi kedua. Bandingkan hasilnya dengan aturan di bawah.
 2. Mulai dari pengujian repositori. Setelah penyimpanan dan pencarian data berfungsi, lanjutkan ke pengujian layanan dan menu.
 3. Untuk setiap kasus, tulis pengujian, amati hasilnya, lalu perbaiki kelas yang bertanggung jawab. Pertahankan kontrak antarmuka yang sudah tersedia.
 4. Jalankan kembali seluruh pengujian dan coba [contoh sesi terminal](docs/input-output.md).
