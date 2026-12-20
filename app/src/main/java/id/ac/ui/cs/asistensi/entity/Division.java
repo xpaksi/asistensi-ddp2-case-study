@@ -1,25 +1,20 @@
 package id.ac.ui.cs.asistensi.entity;
 
 public class Division {
-    private int id;
-    private final String name;
 
     public Division(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("TODO: implement Division");
     }
 
     public void assignId(int id) {
-        if (this.id != 0 || id <= 0) {
-            throw new IllegalStateException("A positive ID can only be assigned once.");
-        }
-        this.id = id;
+        throw new UnsupportedOperationException("TODO: implement assignId");
     }
 
     public int getId() {
-        return id;
+        throw new UnsupportedOperationException("TODO: implement getId");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("TODO: implement getName");
     }
 }

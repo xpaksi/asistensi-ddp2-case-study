@@ -3,31 +3,26 @@ package id.ac.ui.cs.asistensi.repository.memory;
 import id.ac.ui.cs.asistensi.entity.Division;
 import id.ac.ui.cs.asistensi.repository.IDivisionRepository;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class DivisionRepository implements IDivisionRepository {
-    private int idCounter = 1;
-    private List<Division> divisions;
     
-    public DivisionRepository(){
-        divisions = new ArrayList<>();
+    public DivisionRepository() {
+        throw new UnsupportedOperationException("TODO: implement DivisionRepository");
     }
 
     @Override
     public Division add(Division division) {
-        division.assignId(idCounter);
-        divisions.add(division);
-        return division;
+        throw new UnsupportedOperationException("TODO: implement add");
     }
 
 @Override
     public Division findById(int id) {
-        return null;
+        throw new UnsupportedOperationException("TODO: implement findById");
     }
 
     @Override
     public List<Division> findAll() {
-        return this.divisions;
+        throw new UnsupportedOperationException("TODO: implement findAll");
     }
 }

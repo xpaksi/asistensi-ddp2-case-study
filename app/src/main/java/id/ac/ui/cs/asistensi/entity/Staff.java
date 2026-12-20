@@ -2,23 +2,19 @@ package id.ac.ui.cs.asistensi.entity;
 
 import id.ac.ui.cs.asistensi.behavior.IOvertimeEligible;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class Staff extends Employee implements IOvertimeEligible {
-    private List<Integer> overtimes;
     public Staff(String name, Division division) {
         super(name, division);
-        this.overtimes = new ArrayList<>();
+        throw new UnsupportedOperationException("TODO: implement Staff");
     }
 
     @Override
     public Position getPosition() {
-        return Position.STAFF;
+        throw new UnsupportedOperationException("TODO: implement getPosition");
     }
 
     @Override
-    public void reportOvertime(int totalMinutes) {    
-        this.overtimes.add(totalMinutes);
+    public void reportOvertime(int totalMinutes) {
+        throw new UnsupportedOperationException("TODO: implement reportOvertime");
     }
 }
